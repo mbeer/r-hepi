@@ -16,7 +16,7 @@ Version: \tab 1.0-2\cr
 License: \tab GPL-2\cr
 Depends: \tab R (>= 2.2.0), methods\cr
 Imports: \tab stats\cr
-Suggests: \tab MASS, spdep\cr
+Suggests: \tab MASS, spData\cr
 LazyLoad: \tab yes\cr
 URL: \tab https://github.com/mbeer/r-hepi\cr
 }

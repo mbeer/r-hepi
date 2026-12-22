@@ -56,7 +56,7 @@ build.hf.lm.split(learndata, split.var, full.formula, min.formula,
 \author{ Michael Beer \email{research@mbeer.ch} }
 \seealso{ \code{\link{build.hf.lm}} }
 \examples{
-data(boston, package = "spdep")
+data(boston, package = "spData")
 
 hf0 <- build.hf.lm.split(
     learndata = boston.c,

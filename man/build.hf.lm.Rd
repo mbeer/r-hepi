@@ -62,7 +62,7 @@ build.hf.lm(learndata, full.formula, min.formula,
 \author{ Michael Beer \email{research@mbeer.ch} }
 \seealso{ \code{\link{build.hf.lm.split}} }
 \examples{
-data(boston, package = "spdep")
+data(boston, package = "spData")
 
 hf0 <- build.hf.lm(
     learndata = boston.c,
