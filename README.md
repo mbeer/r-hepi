@@ -1,5 +1,7 @@
 # hepi – Hedonic Elementary Price Indices
 
+[![R-CMD-check](https://github.com/mbeer/r-hepi/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/mbeer/r-hepi/actions/workflows/R-CMD-check.yaml)
+
 An R package for estimating hedonic functions and hedonic elementary
 price indices.
 

@@ -11,8 +11,8 @@ hedonic functions and hedonic elementary price indices.
 \details{
 \tabular{ll}{
 Package: \tab hepi\cr
-Date: \tab 2016-07-23\cr
-Version: \tab 1.0-2\cr
+Date: \tab 2026-12-23\cr
+Version: \tab 1.0-3\cr
 License: \tab GPL-2\cr
 Depends: \tab R (>= 2.2.0), methods\cr
 Imports: \tab stats\cr
