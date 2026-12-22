@@ -18,7 +18,7 @@ analyse.in.hf(expr, hf)
 \author{ Michael Beer \email{research@mbeer.ch} }
 \seealso{ \code{\link{hedonic.function-class}}, \code{\link{hedonic.function}} }
 \examples{
-data(boston, package="spdep")
+data(boston, package="spData")
 
 hf0 <- build.hf.lm(
     learndata = boston.c,
