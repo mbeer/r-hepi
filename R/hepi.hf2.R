@@ -69,17 +69,18 @@ build.hf.lm.split <- function(learndata, split.var, full.formula, min.formula,
                            }
                        }
                  }
+                 if(allow.variable.selection) {
+                     model.env <- new.env(parent = environment(full.formula.m))
+                     model.env$datam <- datam
+                     environment(full.formula.m) <- model.env
+                 }
+
                  hf.model <- try(lm(full.formula.m, data=datam), silent=TRUE)
                  cat(paste(format(cm, width=30), ":", summary(hf.model)$r.squared, "\n"))
 
-                 if(allow.variable.selection && (class(hf.model) != "try-error")) {
-                     if("datam" %in% ls(.GlobalEnv))
-                         stop("an object named 'datam' must not exist in '.GlobalEnv' since it would be overwritten")
-
-                     assign("datam", datam, envir = .GlobalEnv)
+                 if(allow.variable.selection && (!inherits(hf.model, "try-error"))) {
                      hf.model.n <- try(MASS::stepAIC(hf.model, scope = list(upper = full.formula.m, lower = min.formula), trace=0), silent=TRUE)
-                     remove("datam", envir = .GlobalEnv)
-                     if(class(hf.model.n) != "try-error") {
+                     if(!inherits(hf.model.n, "try-error")) {
                          hf.model <- hf.model.n
                          cat(paste(format(" (stepAIC)", width=30), ":", summary(hf.model)$r.squared, "\n"))
                      } else {
@@ -88,7 +89,7 @@ build.hf.lm.split <- function(learndata, split.var, full.formula, min.formula,
                      remove(hf.model.n)
                  }
 
-                 if(class(hf.model) != "try-error") {
+                 if(!inherits(hf.model, "try-error")) {
                      hf.model.list <- list(hf.model)
                      names(hf.model.list) <- cm
                      model.list <- c(model.list, hf.model.list)

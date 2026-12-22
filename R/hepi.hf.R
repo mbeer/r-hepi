@@ -26,15 +26,16 @@ build.hf.lm <- function(learndata, full.formula, min.formula,
     }
     row.labels <- labels(learndata.build.hf.lm)[[1]]
 
+    if(allow.variable.selection) {
+        model.env <- new.env(parent = environment(full.formula))
+        model.env$learndata.build.hf.lm <- learndata.build.hf.lm
+        environment(full.formula) <- model.env
+    }
+
     hf.model <- lm(full.formula, data = learndata.build.hf.lm)
 
     if(allow.variable.selection) {
-        if("learndata.build.hf.lm" %in% ls(.GlobalEnv))
-            stop("an object named 'learndata.build.hf.lm' must not exist in '.GlobalEnv' since it would be overwritten")
-
-        assign("learndata.build.hf.lm", learndata.build.hf.lm, envir = .GlobalEnv)
         hf.model <- MASS::stepAIC(hf.model, scope = list(upper = full.formula, lower = min.formula))
-        remove("learndata.build.hf.lm", envir = .GlobalEnv)
     }
 
     purify <- function(data, model) {
