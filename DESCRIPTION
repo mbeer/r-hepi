@@ -3,7 +3,7 @@ Version: 1.0-2
 Date: 2016-07-23
 Title: Functions for estimating hedonic elementary price indices
 Authors@R: person("Michael", "Beer", role = c("aut", "cre"),
-		     email = "r-hepi@michael.beer.name")
+		     email = "research@mbeer.ch")
 Description: This package provides a set of functions
  for estimating hedonic functions and hedonic elementary price indices.
 License: GPL-2
@@ -11,4 +11,5 @@ Depends: R (>= 2.2.0), methods
 Imports: stats
 Suggests: MASS, spdep
 LazyLoad: yes
-URL: http://www.michael.beer.name/r-hepi
+URL: https://github.com/mbeer/r-hepi
+BugReports: https://github.com/mbeer/r-hepi/issues

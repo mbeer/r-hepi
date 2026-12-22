@@ -22,6 +22,6 @@ is.applicable.hf(hf, data)
 \value{
   \code{is.applicable.hf} returns \code{TRUE} if \code{data} is suitable for \code{hf} and \code{FALSE} otherwise.
 }
-\author{ Michael Beer \email{r-hepi@michael.beer.name} }
+\author{ Michael Beer \email{research@mbeer.ch} }
 \seealso{ \code{\link{hedonic.function-class}}, \code{\link{hedonic.function}} }
 \keyword{ methods }%

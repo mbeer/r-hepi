@@ -5,7 +5,7 @@
   This function constructs objects of class \code{"\linkS4class{hedonic.function}"}.
 }
 \usage{
-hedonic.function(hf, characteristics.names, env = NULL, 
+hedonic.function(hf, characteristics.names, env = NULL,
                  call = match.call(), description = "")
 }
 \arguments{
@@ -28,7 +28,7 @@ hedonic.function(hf, characteristics.names, env = NULL,
 \value{
   An object of class \code{"\linkS4class{hedonic.function}"}.
 }
-\author{ Michael Beer \email{r-hepi@michael.beer.name} }
+\author{ Michael Beer \email{research@mbeer.ch} }
 \seealso{ \code{\link{hedonic.function-class}} }
 \examples{
 ## Build hedonic function from training data set

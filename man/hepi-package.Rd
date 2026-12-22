@@ -18,7 +18,7 @@ Depends: \tab R (>= 2.2.0), methods\cr
 Imports: \tab stats\cr
 Suggests: \tab MASS, spdep\cr
 LazyLoad: \tab yes\cr
-URL: \tab http://www.michael.beer.name/r-hepi\cr
+URL: \tab https://github.com/mbeer/r-hepi\cr
 }
 
 Index:
@@ -32,11 +32,11 @@ Index:
 \item{\code{\link{hepi}}}{Bilateral Hedonic Elementary Price Indices}
 }
 }
-\author{Michael Beer \email{r-hepi@michael.beer.name}}
+\author{Michael Beer \email{research@mbeer.ch}}
 
-\references{   
+\references{
   Beer, M. (2007) \emph{Hedonic Elementary Price Indices: Axiomatic Foundation and Estimation Techniques.}
-  PhD thesis, University of Fribourg Switzerland, \url{http://www.michael.beer.name/phdthesis}.
+  PhD thesis, University of Fribourg Switzerland, \url{https://folia.unifr.ch/unifr/documents/300176}.
  }
 \keyword{ package }
 

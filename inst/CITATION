@@ -3,6 +3,6 @@ bibentry(bibtype="PhdThesis",
          author = person(given="Michael", family="Beer"),
          school = "University of Fribourg Switzerland",
          year = 2007,
-         url = "http://www.michael.beer.name/phdthesis.pdf",
+         url = "https://folia.unifr.ch/unifr/documents/300176",
          isbn = "978-3-033-01099-4",
 )

@@ -43,15 +43,15 @@ hepi <- function(hf0, hf1, M, type = c("jevons", "dutot", "carli", "hdutot", "hc
 
     if(!is(hf1, "hedonic.function"))
         stop("'hf1' cannot be treated as from the class 'hedonic.function'")
-        
+
     if(!is.applicable.hf(hf0, M))
         stop("'hf0' cannot be applied to M")
-        
+
     if(!is.applicable.hf(hf1, M))
         stop("'hf1' cannot be applied to M")
-        
+
     type <- match.arg(type, several.ok = TRUE)
-        
+
     #Predict prices for given reference characteristics
     p0hat <- hf0(M)
     p1hat <- hf1(M)
@@ -74,7 +74,7 @@ hepi <- function(hf0, hf1, M, type = c("jevons", "dutot", "carli", "hdutot", "hc
     }
     index <- sapply(type, calc.index)
     names(index) <- type
-    
+
     if (!debug)
         index
     else

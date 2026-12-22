@@ -26,7 +26,7 @@ Class \code{"PossibleMethod"}, by class \code{"function"}.
 \section{Methods}{
 No methods defined with class "hedonic.function" in the signature.
 }
-\author{ Michael Beer \email{r-hepi@michael.beer.name} }
+\author{ Michael Beer \email{research@mbeer.ch} }
 \seealso{
   \code{\link{hedonic.function}}
 }

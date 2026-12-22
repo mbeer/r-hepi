@@ -1,6 +1,6 @@
 build.hf.lm.split <- function(learndata, split.var, full.formula, min.formula,
     backtrans = I, rm.infl = FALSE, description = NULL, return.row.labels = FALSE,
-    allow.variable.selection = TRUE, use.overall.hf = TRUE, 
+    allow.variable.selection = TRUE, use.overall.hf = TRUE,
     split.threshold = 100) {
 
     if(!is(full.formula, "formula"))
@@ -8,25 +8,25 @@ build.hf.lm.split <- function(learndata, split.var, full.formula, min.formula,
 
     if(allow.variable.selection && !requireNamespace("MASS"))
         stop("the 'MASS' package is needed for variable selection")
-        
+
     if(allow.variable.selection && !is(min.formula, "formula"))
         stop("'min.formula' must be a proper formula object")
 
     if(!is(backtrans, "function"))
         stop("'backtrans' must be a proper function")
-        
+
     if(!is(learndata[,split.var], "factor"))
         stop("'split.var' must be the name of a factor variable contained in `learndata'")
 
     learndata.build.hf.lm <- learndata
 
     if(use.overall.hf) {
-        overall.hfc <- build.hf.lm(learndata, 
-                        full.formula = full.formula, 
+        overall.hfc <- build.hf.lm(learndata,
+                        full.formula = full.formula,
                         min.formula = min.formula,
                         backtrans = backtrans,
-                        rm.infl = rm.infl, 
-                        return.row.labels = TRUE, 
+                        rm.infl = rm.infl,
+                        return.row.labels = TRUE,
                         allow.variable.selection = allow.variable.selection)
         model.list <- list("overall" = analyse.in.hf(hf.model, overall.hfc[["hf"]]))
         row.labels <- overall.hfc[["row.labels"]]
@@ -40,7 +40,7 @@ build.hf.lm.split <- function(learndata, split.var, full.formula, min.formula,
     for(cm in levels(learndata.build.hf.lm[,split.var]))
     {
         full.formula.m <- full.formula
-    
+
         subset <- !is.na(learndata.build.hf.lm[,split.var]) & as.character(learndata.build.hf.lm[,split.var])==as.character(cm)
         if(any(subset)) {
             datam <- learndata[subset,all.vars(full.formula.m)]
@@ -48,7 +48,7 @@ build.hf.lm.split <- function(learndata, split.var, full.formula, min.formula,
 
             if(dim(datam)[[1]]>split.threshold)
             {
-                is.factor.variable <- sapply(dimnames(datam)[[2]], function(fv) is.factor(datam[,fv]))                
+                is.factor.variable <- sapply(dimnames(datam)[[2]], function(fv) is.factor(datam[,fv]))
                 for(factor.variable in dimnames(datam)[[2]][is.factor.variable]) {
                      if(length(levels(factor(datam[,factor.variable]))) <= 1) {
                          cat(paste("... Removing", factor.variable, "\n"))
@@ -61,7 +61,7 @@ build.hf.lm.split <- function(learndata, split.var, full.formula, min.formula,
                       data.noninfl <- !(abs(hf.dffits) > 2 * sqrt(summary(hf.model)$df[1]/(summary(hf.model)$df[1]+summary(hf.model)$df[2])))
                       datam <- datam[data.noninfl,]
                       rm(hf.dffits, data.noninfl, hf.model)
-                      is.factor.variable <- sapply(dimnames(datam)[[2]], function(fv) is.factor(datam[,fv]))                
+                      is.factor.variable <- sapply(dimnames(datam)[[2]], function(fv) is.factor(datam[,fv]))
                       for(factor.variable in dimnames(datam)[[2]][is.factor.variable]) {
                            if(length(levels(factor(datam[,factor.variable]))) <= 1) {
                                cat(paste("... Removing", factor.variable, "\n"))
@@ -157,8 +157,8 @@ build.hf.lm.split <- function(learndata, split.var, full.formula, min.formula,
         if(allow.variable.selection) description <- paste(description, "Model selection using stepAIC.")
     }
 
-    hf <- 
-        hedonic.function(hf, 
+    hf <-
+        hedonic.function(hf,
             env = list(model.list = model.list, purify = purify, predict.fun=predict.fun, backtrans = backtrans),
             characteristics.names = all.vars(full.formula),
             call = match.call(),

@@ -9,12 +9,12 @@
 \description{
   This function estimates bilateral hedonic elementary price indices
   based on estimations of the hedonic function
-  in the base and the current period as well as a reference sample of 
+  in the base and the current period as well as a reference sample of
   quality characteristics.
 }
 \usage{
-hepi(hf0, hf1, M, 
-     type = c("jevons", "dutot", "carli", "hdutot", "hcarli"), 
+hepi(hf0, hf1, M,
+     type = c("jevons", "dutot", "carli", "hdutot", "hcarli"),
      na.rm = TRUE, debug = FALSE)
 
 hepi.jevons(hf0, hf1, M)
@@ -34,14 +34,14 @@ hepi.hdutot(hf0, hf1, M)
 \details{
     This function yields an estimate of a bilateral hedonic price index.  Inputs are the two estimated
     hedonic functions \code{hf0} and \code{hf1} of the base and current period respectively.  Both of these
-    must be of class \code{"\linkS4class{hedonic.function}"}.  (See \code{\link{hedonic.function}} for a constructor 
+    must be of class \code{"\linkS4class{hedonic.function}"}.  (See \code{\link{hedonic.function}} for a constructor
     of a \code{hedonic.function} object.)
-    
+
     The third input is the reference sample \code{M} to be used for the estimation of the index.  This
-    is usually a data frame containing \eqn{N}{N} characteristics vectors to which both hedonic functions 
+    is usually a data frame containing \eqn{N}{N} characteristics vectors to which both hedonic functions
     are applicable.
-    
-    The \code{type} argument lets one choose the index formula to be used (and yet the index to be estimated).  
+
+    The \code{type} argument lets one choose the index formula to be used (and yet the index to be estimated).
     Currently, we implemented five alternative estimators, namely the
     \deqn{\sqrt[n]{\prod_{i=1}^N\frac{\hat{h}^1(m_n)}{\hat{h}^0(m_n)}}\qquad\mbox{(Jevons),}}{Jevons}
     \deqn{\frac{\sum_{n=1}^N
@@ -58,18 +58,18 @@ hepi.hdutot(hf0, hf1, M)
     Details can be found in Chapter 6 of the reference mentioned below.
 }
 \value{
-    If \code{debug == FALSE}, this function returns a vector with the same length as \code{type} containing the index estimates. 
+    If \code{debug == FALSE}, this function returns a vector with the same length as \code{type} containing the index estimates.
     They are returned in the same order as given by \code{type}.
-    
+
     If \code{debug == TRUE}, this function returns a list with the following entries
   \item{index }{The vector of index estimates as above.}
   \item{p0hat }{The vector of predicted prices \eqn{\hat{\boldsymbol{p}}^0=\hat{h}^0(\boldsymbol{M})}{p^0=h^0(M)} in the base period.}
   \item{p1hat }{The vector of predicted prices \eqn{\hat{\boldsymbol{p}}^1=\hat{h}^1(\boldsymbol{M})}{p^1=h^1(M)} in the current period.}
   \item{ratios }{The vector of price ratios \eqn{\hat{p}^1_n/\hat{p}^0_n}{p_n^1/p_n^0} \eqn{(n=1,\dots,N)}.}
 }
-\references{   
+\references{
   Beer, M. (2007) \emph{Hedonic Elementary Price Indices: Axiomatic Foundation and Estimation Techniques.}
-  PhD thesis, University of Fribourg Switzerland, \url{http://www.michael.beer.name/phdthesis}.
+  PhD thesis, University of Fribourg Switzerland, \url{https://folia.unifr.ch/unifr/documents/300176}.
  }
-\author{ Michael Beer \email{r-hepi@michael.beer.name} }
+\author{ Michael Beer \email{research@mbeer.ch} }
 \keyword{ manip }%
